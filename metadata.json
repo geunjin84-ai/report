@@ -1,0 +1,6 @@
+{
+  "name": "Samsong Safety Report System",
+  "description": "자동차 안전부품 품질 보증을 위한 가변 스펙 매핑 및 주관 배제 자동 판정 성적서 시스템",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

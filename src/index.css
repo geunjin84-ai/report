@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom interactive styles for high-fidelity report creator */
+.drop-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  transition: all 0.2s ease-in-out;
+}
+.drop-zone:hover {
+  border-color: #3b82f6;
+  background-color: #f1f5f9;
+}
+
+/* Custom Signature Pad container */
+.signature-canvas {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #fafafa;
+  cursor: crosshair;
+}
+
+/* High Fidelity Page Preview representing the physical landscape standard A4 paper sheet */
+.a4-landscape-page {
+  width: 297mm;
+  min-height: 210mm;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  padding: 12mm 15mm;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body {
+    background-color: white !important;
+    background: white !important;
+    color: black !important;
+    font-family: "Inter", sans-serif !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Ensure exactly 2 pages are outputted without extra vertical margins */
+  .a4-landscape-page {
+    width: 297mm !important;
+    height: 210mm !important;
+    min-height: 210mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 10mm 12mm !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    box-sizing: border-box !important;
+    background-color: white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .a4-landscape-page:last-child {
+    page-break-after: avoid !important;
+  }
+
+  /* Fix for chrome printing borders */
+  table, th, td {
+    border-color: #1e293b !important;
+  }
+}
